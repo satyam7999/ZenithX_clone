@@ -4,7 +4,11 @@
 
 @layer base {
   body {
-    @apply bg-[#050505] text-[#f5f5f7] antialiased overflow-x-hidden;
+    background-color: #050505;
+    color: #f5f5f7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 }
 
@@ -243,16 +247,42 @@
    RESPONSIVE DESIGN (Tablets & Mobile)
    ========================================= */
 @media (max-width: 900px) {
-  .nav-links { display: none; } /* Hide links on mobile */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    height: 100vh;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links a {
+    font-size: 1.5rem;
+  }
+
   .mobile-menu-btn {
     display: block;
     background: transparent;
     border: none;
     cursor: pointer;
-    width: 24px;
-    height: 20px;
+    width: 30px;
+    height: 24px;
     position: relative;
+    z-index: 10000;
   }
+
   .mobile-menu-btn span {
     display: block;
     width: 100%;
@@ -261,8 +291,18 @@
     position: absolute;
     transition: var(--transition-smooth);
   }
-  .mobile-menu-btn span:nth-child(1) { top: 4px; }
-  .mobile-menu-btn span:nth-child(2) { bottom: 4px; }
+
+  .mobile-menu-btn span:nth-child(1) { top: 6px; }
+  .mobile-menu-btn span:nth-child(2) { bottom: 6px; }
+
+  .mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 11px;
+  }
+  .mobile-menu-btn.active span:nth-child(2) {
+    transform: rotate(-45deg);
+    bottom: 11px;
+  }
 
   .footer-container {
     grid-template-columns: 1fr 1fr; /* 2 columns on tablet */
@@ -283,5 +323,16 @@
     text-align: center;
   }
   .legal-links a { margin: 0 10px; }
-  .nav-container, .premium-footer { padding-left: 20px; padding-right: 20px; }
+  .nav-container { padding: 16px 20px; }
+  .premium-footer { padding: 60px 20px 30px; }
+  
+  .btn-primary {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+  
+  .brand-logo {
+    font-size: 1.1rem;
+  }
 }
+

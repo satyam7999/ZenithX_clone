@@ -95,7 +95,7 @@ export default function HeadphoneScroll() {
 
   return (
     <div ref={containerRef} className="relative w-full h-[400vh]">
-      <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] w-full flex items-center justify-center overflow-hidden">
         {!imagesLoaded && (
           <div className="absolute inset-0 flex items-center justify-center z-50">
             <div className="w-10 h-10 border-4 border-white/20 border-t-white rounded-full animate-spin" />

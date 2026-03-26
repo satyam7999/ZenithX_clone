@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} font-sans antialiased bg-[#050505] text-[#f5f5f7]`}>
+      <body className={`${inter.variable} font-sans antialiased bg-[#050505] text-[#f5f5f7] relative overflow-x-hidden`}>
         <SmoothScroll>
           {children}
         </SmoothScroll>
